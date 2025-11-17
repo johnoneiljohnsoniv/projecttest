@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constella Ops | Telemetry Exchange</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="nav-panel">
+        <div class="brand">
+          <div class="logo">⟡</div>
+          <div class="brand-copy">
+            <p class="eyebrow">Constella Ops</p>
+            <h1>Telemetry Exchange</h1>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-item active">Overview</button>
+          <button class="nav-item">Pass Planner</button>
+          <button class="nav-item">Observation Queue</button>
+          <button class="nav-item">Audit Trail</button>
+          <button class="nav-item">Network Health</button>
+        </nav>
+        <div class="support-card">
+          <p>Need coverage in the next orbit?</p>
+          <button class="ghost">Talk to Network Director</button>
+        </div>
+      </aside>
+      <main>
+        <header class="page-heading">
+          <div>
+            <p class="eyebrow">Mission: Aurora-17</p>
+            <h2>Request telemetry from distributed telescopes</h2>
+            <p class="lead">
+              Route telemetry asks through trusted observatories, verify coverage windows,
+              and stream snapshots back to fleet control in near real-time.
+            </p>
+          </div>
+          <div class="status-pill">
+            <span class="dot"></span>
+            Network ready · 18 telescopes online
+          </div>
+        </header>
+
+        <section class="grid two-col">
+          <article class="panel emphasis">
+            <header>
+              <div>
+                <p class="eyebrow">New telemetry pull</p>
+                <h3>Configure request</h3>
+              </div>
+              <button class="ghost" id="loadPreset">Load preset</button>
+            </header>
+
+            <form class="request-form">
+              <label>
+                Satellite asset
+                <select>
+                  <option>Aurora-17</option>
+                  <option>Aurora-11</option>
+                  <option>Umbra-02</option>
+                </select>
+              </label>
+              <label>
+                Required observation window
+                <div class="split">
+                  <input type="datetime-local" value="2025-03-14T19:00" />
+                  <input type="datetime-local" value="2025-03-14T21:30" />
+                </div>
+              </label>
+              <label>
+                Telemetry bundle
+                <div class="chips" role="group" aria-label="Telemetry bundle">
+                  <button type="button" class="chip selected">Thermal envelope</button>
+                  <button type="button" class="chip">Reaction wheels</button>
+                  <button type="button" class="chip">Power bus</button>
+                  <button type="button" class="chip">Optical payload</button>
+                </div>
+              </label>
+              <label>
+                Priority routing
+                <select>
+                  <option>Standard</option>
+                  <option>Time-critical</option>
+                  <option>Dark pass</option>
+                </select>
+              </label>
+              <label>
+                Notes to observers
+                <textarea rows="3" placeholder="Share anomalies, safety notes, or cadence expectations"></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="button" class="ghost">Simulate coverage</button>
+                <button type="submit" class="primary">Dispatch request</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div>
+                <p class="eyebrow">Observer network</p>
+                <h3>Availability window</h3>
+              </div>
+              <div class="legend">
+                <span><span class="dot on"></span>Ready</span>
+                <span><span class="dot caution"></span>Thin clouds</span>
+                <span><span class="dot off"></span>Offline</span>
+              </div>
+            </header>
+            <div class="map-card">
+              <img src="assets/network-map.svg" alt="Observer network map" />
+            </div>
+            <ul class="observer-list" id="observerList"></ul>
+          </article>
+        </section>
+
+        <section class="grid three-col">
+          <article class="panel compact">
+            <header>
+              <p class="eyebrow">Live queue</p>
+              <h3>Telemetry pulls</h3>
+            </header>
+            <ul class="list" id="queue"></ul>
+          </article>
+
+          <article class="panel compact">
+            <header>
+              <p class="eyebrow">Coverage confidence</p>
+              <h3>Next six hours</h3>
+            </header>
+            <div class="chart" id="coverageChart"></div>
+          </article>
+
+          <article class="panel compact">
+            <header>
+              <p class="eyebrow">Audit trail</p>
+              <h3>Recent signals</h3>
+            </header>
+            <ul class="timeline" id="timeline"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="queueItemTemplate">
+      <li>
+        <div>
+          <strong class="item-name"></strong>
+          <p class="meta"></p>
+        </div>
+        <span class="badge"></span>
+      </li>
+    </template>
+
+    <template id="observerTemplate">
+      <li>
+        <div>
+          <strong class="item-name"></strong>
+          <p class="meta"></p>
+        </div>
+        <span class="status-pill"></span>
+      </li>
+    </template>
+
+    <template id="timelineTemplate">
+      <li>
+        <div class="time"></div>
+        <div>
+          <p class="item-name"></p>
+          <p class="meta"></p>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>

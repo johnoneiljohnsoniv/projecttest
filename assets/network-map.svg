@@ -1,0 +1,20 @@
+<svg width="540" height="280" viewBox="0 0 540 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="540" height="280" rx="14" fill="#05060a" />
+  <path d="M40 150C120 80 200 80 280 140C360 200 420 200 500 140" stroke="#2fd2ff" stroke-width="1.4" stroke-dasharray="6 8" opacity="0.4" />
+  <path d="M70 196C126 122 235 112 312 156C389 200 441 198 490 162" stroke="#ffd167" stroke-width="1" stroke-dasharray="4 6" opacity="0.3" />
+  <circle cx="120" cy="120" r="4" fill="#67ffb0" />
+  <circle cx="190" cy="160" r="4" fill="#67ffb0" />
+  <circle cx="260" cy="110" r="4" fill="#67ffb0" />
+  <circle cx="320" cy="170" r="4" fill="#ffd167" />
+  <circle cx="410" cy="130" r="4" fill="#ff647c" />
+  <circle cx="470" cy="90" r="4" fill="#67ffb0" />
+  <text x="110" y="112" fill="#67ffb0" font-size="10">Atacama</text>
+  <text x="180" y="152" fill="#67ffb0" font-size="10">Namib</text>
+  <text x="250" y="103" fill="#67ffb0" font-size="10">Sarepta</text>
+  <text x="310" y="185" fill="#ffd167" font-size="10">Desert Moon</text>
+  <text x="400" y="122" fill="#ff647c" font-size="10">Deep Valley</text>
+  <text x="460" y="82" fill="#67ffb0" font-size="10">Sea Dragon</text>
+  <circle cx="380" cy="230" r="48" stroke="#2fd2ff" stroke-width="0.6" opacity="0.5" />
+  <circle cx="160" cy="60" r="35" stroke="#2fd2ff" stroke-width="0.6" opacity="0.3" />
+  <circle cx="60" cy="210" r="25" stroke="#ffd167" stroke-width="0.6" opacity="0.3" />
+</svg>
